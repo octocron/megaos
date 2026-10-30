@@ -21,7 +21,7 @@
     ../../apps/immich.nix
     ../../apps/jellyfin.nix
     ../../apps/satisfactory.nix
-    ../../apps/satisfactory-plus.nix
+    #../../apps/satisfactory-plus.nix
     ../../apps/sops.nix
     ../../containers/byparr.nix
     ../../containers/metube.nix

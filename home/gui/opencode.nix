@@ -1,7 +1,7 @@
 {
   programs.opencode = {
     enable = true;
-    tui.theme = "system";
+    cli.theme = "system";
     settings = {
       "$schema" = "https://opencode.ai/config.json";
       provider = {

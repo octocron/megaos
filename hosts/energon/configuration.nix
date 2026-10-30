@@ -12,7 +12,7 @@
     ./nebula.nix
     ./nfs.nix
 
-    ../../apps/appimage.nix
+    # ../../apps/appimage.nix
     ../../apps/ollama.nix
     ../../apps/sddm.nix
     ../../apps/sops.nix
@@ -45,6 +45,7 @@
       goxlr-utility
       networkmanagerapplet
       polychromatic # for razor keyboards and mice
+      satisfactorymodmanager
       uwsm
       wayland
       xdg-utils
