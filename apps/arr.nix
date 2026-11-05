@@ -78,16 +78,16 @@
     };
   };
 
-  sops.secrets."qbittorrent/password_pbkdf2" = {
-    owner = "qbittorrent";
-    group = "media";
-    mode = "0400";
-  };
-
-  systemd.services.qbittorrent.serviceConfig.ExecStartPre = lib.mkAfter ''
-    hash=$(cat ${config.sops.secrets."qbittorrent/password_pbkdf2".path})
-    conf=/var/lib/qBittorrent/qBittorrent/config/qBittorrent.conf
-    sed -i '/Password_PBKDF2=/d' "$conf"
-    printf 'WebUI\\Password_PBKDF2=%s\n' "$hash" >> "$conf"
-  '';
+  # sops.secrets."qbittorrent/password_pbkdf2" = {
+  #   owner = "qbittorrent";
+  #   group = "media";
+  #   mode = "0400";
+  # };
+  #
+  # systemd.services.qbittorrent.serviceConfig.ExecStartPre = lib.mkAfter ''
+  #   hash=$(cat ${config.sops.secrets."qbittorrent/password_pbkdf2".path})
+  #   conf=/var/lib/qBittorrent/qBittorrent/config/qBittorrent.conf
+  #   sed -i '/Password_PBKDF2=/d' "$conf"
+  #   printf 'WebUI\\Password_PBKDF2=%s\n' "$hash" >> "$conf"
+  # '';
 }
