@@ -1,4 +1,10 @@
 {
+  config,
+  lib,
+  username,
+  ...
+}:
+{
   # INFO: Acquisition stack. Playback stays in jellyfin.nix.
   # NOTE: Indexers, API keys, and qBittorrent login are set in each WebUI.
   users.groups.media = { };
@@ -49,6 +55,7 @@
           TempPathEnabled = true;
         };
         Preferences.WebUI = {
+          Username = username;
           CSRFProtection = false;
           HostHeaderValidation = false;
         };
@@ -69,5 +76,18 @@
       group = "media";
       openFirewall = false;
     };
+
+    sops.secrets."qbittorrent/password_pbkdf2" = {
+      owner = "qbittorrent";
+      group = "media";
+      mode = "0400";
+    };
+
+    systemd.services.qbittorrent.serviceConfig.ExecStartPre = lib.mkAfter ''
+      hash=$(cat ${config.sops.secrets."qbittorrent/password_pbkdf2".path})
+      conf=/var/lib/qBittorrent/qBittorrent/config/qBittorrent.conf
+      sed -i '/Password_PBKDF2=/d' "$conf"
+      printf 'WebUI\\Password_PBKDF2=%s\n' "$hash" >> "$conf"
+    '';
   };
 }
