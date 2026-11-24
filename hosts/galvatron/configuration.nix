@@ -23,6 +23,18 @@
     nvidiaPrime.enable = false;
   };
 
+  #-----------------------ENVIRONMENT------------------#
+  environment = {
+    systemPackages = with pkgs; [
+      arrpc
+      brightnessctl
+      ffmpegthumbnailer
+      glib # needed for gsettings
+      networkmanagerapplet
+      pipewire.jack
+    ];
+  };
+
   #-----------------------HARDWARE---------------------#
   hardware = {
     bluetooth = {
@@ -128,7 +140,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
 
     podman.enable = true;

@@ -10,7 +10,6 @@ in
   home.packages =
     with pkgs;
     [
-      hyprland-qtutils # needed for banners and ANR messages
       hyprpolkitagent
       swww
       ydotool

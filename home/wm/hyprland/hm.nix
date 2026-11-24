@@ -21,7 +21,6 @@
       wezterm
 
       # NOTE: graphical cli tools
-      hyprland-qtutils # needed for banners and ANR messages
       hyprpicker # JS: popup picker
       hyprpolkitagent
       rofi

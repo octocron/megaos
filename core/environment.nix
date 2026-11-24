@@ -8,7 +8,7 @@
   environment = {
     systemPackages = with pkgs; [
       inputs.megavim.packages.${pkgs.system}.default
-      inputs.nox.packages.${pkgs.system}.default
+      #inputs.nox.packages.${pkgs.system}.default
 
       cifs-utils # for mounting SMB shares
       curl

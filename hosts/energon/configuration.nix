@@ -38,12 +38,14 @@
   #-----------------------ENVIRONMENT------------------#
   environment = {
     systemPackages = with pkgs; [
+      arrpc
       # bazecore
       brightnessctl
       ffmpegthumbnailer
       glib # needed for gsettings
       goxlr-utility
       networkmanagerapplet
+      pipewire.jack
       polychromatic # for razor keyboards and mice
       satisfactorymodmanager
       uwsm
@@ -215,7 +217,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
     };
 
