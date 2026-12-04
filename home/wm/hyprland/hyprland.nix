@@ -69,8 +69,11 @@ in
         "col.inactive_border" = "rgba(0066cccc) rgba(880022cc) 45deg";
       };
 
-      misc = {
+      layers = {
         layers_hog_keyboard_focus = true;
+      };
+
+      misc = {
         initial_workspace_tracking = false;
         mouse_move_enables_dpms = true;
         key_press_enables_dpms = false;

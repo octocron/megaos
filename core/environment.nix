@@ -12,8 +12,10 @@
 
       cifs-utils # for mounting SMB shares
       curl
+      dmidecode # dmidecode -t memory
       file
       git
+      memtester # check ram for errors
       nebula # GO: overlay mesh network
       nix-output-monitor
       nvd
