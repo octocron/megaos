@@ -27,9 +27,8 @@
       "*.megaport.cc" = {
         extraConfig = ''
           tls {
-            dns cloudflare {
-              api_token {env.CLOUDFLARE_API_TOKEN}
-            }
+            dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+            resolvers 1.1.1.1
           }
         '';
       };
