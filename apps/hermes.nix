@@ -145,16 +145,21 @@
   };
 
   # ── Keep Permissions ───────────────────────────────────────────────
-  systemd.tmpfiles.rules = [
-    "a+ /var/lib/hermes/.hermes - - - - group:hermes:r-x"
-    "a+ /var/lib/hermes/.hermes - - - - default:group:hermes:r-x"
-  ];
-
   system.activationScripts.hermes-acl = {
     text = ''
-      if [ -d /var/lib/hermes/.hermes ]; then
-        ${pkgs.acl}/bin/setfacl -R -m g:hermes:rX /var/lib/hermes/.hermes
-        ${pkgs.acl}/bin/setfacl -R -d -m g:hermes:rX /var/lib/hermes/.hermes
+      HERMES_HOME="/var/lib/hermes/.hermes"
+      SETFACL="${pkgs.acl}/bin/setfacl"
+      FIND="${pkgs.findutils}/bin/find"
+
+      if [ -d "$HERMES_HOME" ]; then
+        # Grant hermes group read/write access to existing state.
+        # X preserves executable permissions and enables directory traversal.
+        "$SETFACL" -R -m g:hermes:rwX,m:rwX "$HERMES_HOME"
+
+        # Set default ACLs on every existing directory so newly
+        # created files and directories inherit group write access.
+        "$FIND" "$HERMES_HOME" -type d -exec \
+          "$SETFACL" -m d:g:hermes:rwX,d:m:rwX {} +
       fi
     '';
 
