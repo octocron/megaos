@@ -17,6 +17,7 @@
     ./nebula.nix
     ./nfs.nix
     ../../apps/arr.nix
+    ../../apps/audiobookshelf.nix
     ../../apps/hermes.nix
     ../../apps/immich.nix
     ../../apps/jellyfin.nix
@@ -65,8 +66,10 @@
   environment = {
     systemPackages = with pkgs; [
       curl
+      dmidecode
       file
       git
+      libation
       nebula # GO: overlay mesh network
       vim
       wget
