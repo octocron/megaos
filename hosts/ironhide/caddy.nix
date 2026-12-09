@@ -56,6 +56,12 @@
         '';
       };
 
+      "navidrome.megaport.cc" = {
+        extraConfig = ''
+          reverse_proxy 0.0.0.0:4533
+        '';
+      };
+
       "metube.megaport.cc" = {
         extraConfig = ''
           reverse_proxy 0.0.0.0:8081

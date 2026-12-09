@@ -21,6 +21,7 @@
     ../../apps/hermes.nix
     ../../apps/immich.nix
     ../../apps/jellyfin.nix
+    ../../apps/navidrome.nix
     ../../apps/satisfactory.nix
     ../../apps/satisfactory-plus.nix
     ../../apps/sops.nix
@@ -67,10 +68,12 @@
     systemPackages = with pkgs; [
       curl
       dmidecode
+      ffmpeg
       file
       git
       libation
       nebula # GO: overlay mesh network
+      ripgrep
       vim
       wget
       zsh

@@ -44,6 +44,7 @@
       ffmpegthumbnailer
       glib # needed for gsettings
       goxlr-utility
+      libation
       networkmanagerapplet
       pipewire.jack
       polychromatic # for razor keyboards and mice

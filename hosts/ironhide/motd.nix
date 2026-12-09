@@ -42,11 +42,13 @@ in
       }
 
       service-status {
+        service display-name="AudioBookshelf" unit="audiobookshelf.service"
         service display-name="Caddy" unit="caddy.service"
         service display-name="Cron" unit="cron.service"
         service display-name="Hermes" unit="hermes-agent.service"
         service display-name="Immich" unit="immich-server.service"
         service display-name="Jellyfin" unit="jellyfin.service"
+        service display-name="Navidrome" unit="navidrome.service"
         service display-name="Nebula" unit="nebula@megaport.service"
         service display-name="Gooberville" unit="satisfactory.service"
         service display-name="Gooberplus" unit="satisfactory-plus.service"
