@@ -15,6 +15,8 @@
     curl # C:
     curlie # Go: frontend to curl that add use of httpie
     ctop # Go: htop for containers
+    dig
+    dix # Rust: diff nix
     diff-so-fancy # Perl: ↑ diff
     doggo # Rust: ↑ dig
     dust # Rust: ↑ du
@@ -65,6 +67,7 @@
     rage # Rust: ↑ age
     ripgrep # Rust: ↑ grep
     ripgrep-all # Rust: ↑ extend rg to search pdf, docx, etc
+    rom
     rsync # C: inc file xfer
     rustic # Rust: deduplicated backup
     #rustnet # Rust: netstat, ss, wireshark, tcpdump all in one, can ssh too!

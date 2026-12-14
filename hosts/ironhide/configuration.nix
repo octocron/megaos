@@ -21,6 +21,7 @@
     ../../apps/hermes.nix
     ../../apps/immich.nix
     ../../apps/jellyfin.nix
+    ../../apps/kavita.nix
     ../../apps/navidrome.nix
     ../../apps/satisfactory.nix
     ../../apps/satisfactory-plus.nix

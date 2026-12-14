@@ -56,6 +56,12 @@
         '';
       };
 
+      "kavita.megaport.cc" = {
+        extraConfig = ''
+          reverse_proxy 127.0.0.1:5000
+        '';
+      };
+
       "navidrome.megaport.cc" = {
         extraConfig = ''
           reverse_proxy 0.0.0.0:4533
@@ -74,7 +80,7 @@
         '';
       };
 
-      # NOTE: ARR Stack
+      # NOTE: ARR Stack -----------------------------------------------------
       "bazarr.megaport.cc" = {
         extraConfig = ''
           reverse_proxy 127.0.0.1:6767
