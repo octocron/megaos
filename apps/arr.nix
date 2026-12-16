@@ -1,23 +1,21 @@
-{
-  config,
-  lib,
-  username,
-  ...
-}:
-{
+{ username, ... }: {
   # INFO: Acquisition stack. Playback stays in jellyfin.nix.
-  # NOTE: Indexers, API keys, and qBittorrent login are set in each WebUI.
-  users.groups.media = { };
-  users.users = {
-    bazarr.extraGroups = [ "media" ];
-    jellyfin.extraGroups = [ "media" ];
-    lidarr.extraGroups = [ "media" ];
-    megacron.extraGroups = [ "media" ];
-    qbittorrent.extraGroups = [ "media" ];
-    radarr.extraGroups = [ "media" ];
-    sonarr.extraGroups = [ "media" ];
+  # NOTE: Indexers, API keys, and most logins are set in each WebUI.
+  # ── User ────────────────────────────────────────────────────────
+  users = {
+    groups.media = { };
+    users = {
+      bazarr.extraGroups = [ "media" ];
+      jellyfin.extraGroups = [ "media" ];
+      lidarr.extraGroups = [ "media" ];
+      megacron.extraGroups = [ "media" ];
+      qbittorrent.extraGroups = [ "media" ];
+      radarr.extraGroups = [ "media" ];
+      sonarr.extraGroups = [ "media" ];
+    };
   };
 
+  # ── Folders ────────────────────────────────────────────────────────
   systemd.tmpfiles.rules = [
     "d /downloads/complete 2775 megacron media -"
     "d /downloads/incomplete 2775 megacron media -"
@@ -26,6 +24,7 @@
     "d /vault/tv 2775 megacron media -"
   ];
 
+  # ── Services ────────────────────────────────────────────────────────
   services = {
     bazarr = {
       enable = true;
@@ -56,6 +55,7 @@
         };
         Preferences.WebUI = {
           Username = username;
+          Password_PBKDF2 = "sGS/31UtsCJJYJw29XdcnA==:PuMqkZGJVz50eLvjMY3OBZ3LWfMchCgPMIwKCD8ejE7WGiNupQ1T/0YTXf86j/Y6UY8OunCu82I1quLHBvlJ7w==";
           CSRFProtection = false;
           HostHeaderValidation = false;
         };
@@ -77,17 +77,4 @@
       openFirewall = false;
     };
   };
-
-  # sops.secrets."qbittorrent/password_pbkdf2" = {
-  #   owner = "qbittorrent";
-  #   group = "media";
-  #   mode = "0400";
-  # };
-  #
-  # systemd.services.qbittorrent.serviceConfig.ExecStartPre = lib.mkAfter ''
-  #   hash=$(cat ${config.sops.secrets."qbittorrent/password_pbkdf2".path})
-  #   conf=/var/lib/qBittorrent/qBittorrent/config/qBittorrent.conf
-  #   sed -i '/Password_PBKDF2=/d' "$conf"
-  #   printf 'WebUI\\Password_PBKDF2=%s\n' "$hash" >> "$conf"
-  # '';
 }
