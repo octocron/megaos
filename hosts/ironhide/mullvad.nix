@@ -30,19 +30,15 @@
       '';
     };
 
-    # INFO: kill-switch-------------------------------------------------------------
-    firewall = {
-      extraCommands = ''
-        iptables  -A OUTPUT -m owner --uid-owner qbittorrent -m addrtype --dst-type LOCAL -j ACCEPT
-        iptables  -A OUTPUT -m owner --uid-owner qbittorrent ! -o mullvad -j DROP
-        ip6tables -A OUTPUT -m owner --uid-owner qbittorrent -m addrtype --dst-type LOCAL -j ACCEPT
-        ip6tables -A OUTPUT -m owner --uid-owner qbittorrent ! -o mullvad -j DROP
-      '';
-      extraStopCommands = ''
-        iptables  -D OUTPUT -m owner --uid-owner qbittorrent -m addrtype --dst-type LOCAL -j ACCEPT
-        iptables  -D OUTPUT -m owner --uid-owner qbittorrent ! -o mullvad -j DROP
-        ip6tables -D OUTPUT -m owner --uid-owner qbittorrent -m addrtype --dst-type LOCAL -j ACCEPT
-        ip6tables -D OUTPUT -m owner --uid-owner qbittorrent ! -o mullvad -j DROP
+    # INFO: kill-switch------------------------------------------------------------->
+    nftables.tables."killswitch" = {
+      family = "inet";
+      content = ''
+        chain post {
+          type filter hook postrouting priority 0; policy accept;
+          meta skuid "qbittorrent" ip daddr 127.0.0.0/8 accept
+          meta skuid "qbittorrent" meta oifname != "mullvad" drop
+        }
       '';
     };
   };
