@@ -7,7 +7,7 @@
 
   networking.wg-quick.interfaces.mullvad = {
     address = [
-      10.71.185.7/32
+      "10.71.185.7/32"
     ];
     dns = [ ]; # NOTE: stops from rewriting unbound
     table = "51820"; # NOTE: stops iface from becoming the host default route
