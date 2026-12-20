@@ -87,6 +87,12 @@
         '';
       };
 
+      "byparr.megaport.cc" = {
+        extraConfig = ''
+          reverse_proxy 127.0.0.1:8191
+        '';
+      };
+
       "lidarr.megaport.cc" = {
         extraConfig = ''
           reverse_proxy 127.0.0.1:8686
