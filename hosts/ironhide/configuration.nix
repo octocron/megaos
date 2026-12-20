@@ -62,6 +62,7 @@
     amd.enable = true;
     intel.enable = false;
     nvidia.enable = false;
+    nvidiaHL.enable = true;
     nvidiaPrime.enable = false;
   };
 
@@ -291,6 +292,8 @@
         validate = false;
       };
     };
+
+    xserver.enable = false;
 
     zfs = {
       autoScrub.enable = true;

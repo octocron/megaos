@@ -20,6 +20,7 @@
     amd.enable = false;
     intel.enable = true;
     nvidia.enable = true;
+    nvidiaHL.enable = false;
     nvidiaPrime.enable = false;
   };
 
