@@ -7,7 +7,7 @@
 
   networking.wg-quick.interfaces.mullvad = {
     address = [
-      # "10.64.x.x/32"
+      10.71.185.7/32
     ];
     dns = [ ]; # NOTE: stops from rewriting unbound
     table = "51820"; # NOTE: stops iface from becoming the host default route
@@ -21,10 +21,10 @@
       }
     ];
     preUp = ''
-      ip rule add uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820
+      ip rule add pref 100 uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820
     '';
     preDown = ''
-      ip rule del uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820
+      ip rule del pref 100 uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820
     '';
   };
 }

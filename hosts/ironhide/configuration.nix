@@ -14,6 +14,7 @@
     ./caddy.nix
     ./disko.nix
     ./motd.nix
+    ./mullvad.nix
     ./nebula.nix
     ./nfs.nix
     ../../apps/arr.nix

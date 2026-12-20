@@ -11,7 +11,7 @@
       megacron.extraGroups = [ "media" ];
       qbittorrent = {
         extraGroups = [ "media" ];
-        uid = 1080;
+        uid = 987;
       };
       radarr.extraGroups = [ "media" ];
       sonarr.extraGroups = [ "media" ];
