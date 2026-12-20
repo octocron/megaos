@@ -77,6 +77,7 @@
       ripgrep
       vim
       wget
+      wireguard-tools
       zsh
     ];
 

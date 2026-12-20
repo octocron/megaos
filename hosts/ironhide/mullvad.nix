@@ -1,6 +1,3 @@
-# NOTE: Leave address, publicKey, and endpoint empty until the Mullvad WireGuard config exists. table = "51820"
-# NOTE: is the part that stops this iface from becoming the host default route. dns = [ ] stops it from rewriting Unbound.
-# NOTE: Pin users.users.qbittorrent.uid in arr.nix if eval complains that uid is null (same pattern as steam).
 { config, ... }: {
   sops.secrets.mullvad-wg-private = {
     owner = "root";
@@ -12,14 +9,14 @@
     address = [
       # "10.64.x.x/32"
     ];
-    dns = [ ];
+    dns = [ ]; # NOTE: stops from rewriting unbound
+    table = "51820"; # NOTE: stops iface from becoming the host default route
     privateKeyFile = config.sops.secrets.mullvad-wg-private.path;
-    table = "51820";
     peers = [
       {
-        publicKey = "";
+        publicKey = "hC+xgvC/KTutW4crmQx+XEyT5ihy9EIjt7dON4eK0XY=";
         allowedIPs = [ "0.0.0.0/0" ];
-        endpoint = "";
+        endpoint = "23.162.8.3:51820";
         persistentKeepalive = 25;
       }
     ];

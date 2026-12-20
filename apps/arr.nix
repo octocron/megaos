@@ -9,7 +9,10 @@
       jellyfin.extraGroups = [ "media" ];
       lidarr.extraGroups = [ "media" ];
       megacron.extraGroups = [ "media" ];
-      qbittorrent.extraGroups = [ "media" ];
+      qbittorrent = {
+        extraGroups = [ "media" ];
+        uid = 1080;
+      };
       radarr.extraGroups = [ "media" ];
       sonarr.extraGroups = [ "media" ];
     };
@@ -55,6 +58,7 @@
         };
         Preferences.WebUI = {
           Username = username;
+          # INFO: nix run git+https://codeberg.org/feathecutie/qbittorrent_password -- -p 'password'
           Password_PBKDF2 = "sGS/31UtsCJJYJw29XdcnA==:PuMqkZGJVz50eLvjMY3OBZ3LWfMchCgPMIwKCD8ejE7WGiNupQ1T/0YTXf86j/Y6UY8OunCu82I1quLHBvlJ7w==";
           CSRFProtection = false;
           HostHeaderValidation = false;
