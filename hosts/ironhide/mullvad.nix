@@ -23,22 +23,7 @@
         }
       ];
       preUp = ''
-        ip rule add pref 100 uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820
-      '';
-      preDown = ''
-        ip rule del pref 100 uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820
-      '';
-    };
-
-    # INFO: kill-switch------------------------------------------------------------->
-    nftables.tables."killswitch" = {
-      family = "inet";
-      content = ''
-        chain post {
-          type filter hook postrouting priority 0; policy accept;
-          meta skuid ${toString config.users.users.qbittorrent.uid} ip daddr 127.0.0.0/8 accept
-          meta skuid ${toString config.users.users.qbittorrent.uid} meta oifname != "mullvad" drop
-        }
+        ip rule add pref 100 uidrange ${toString config.users.users.qbittorrent.uid}-${toString config.users.users.qbittorrent.uid} lookup 51820 2>/dev/null || true
       '';
     };
   };
