@@ -33,7 +33,10 @@
       image = "ubuntu:26.04";
       backend = "podman";
       hostUsers = [ "${username}" ];
-      extraVolumes = [ "/home/${username}/projects/hermes:/projects:rw" ];
+      extraVolumes = [
+        "/home/${username}/projects/hermes:/projects:rw"
+        "/var/lib/hermes/.hermes:/hermes-home:rw"
+      ];
     };
 
     # ── Model ──────────────────────────────────────────────────────────
@@ -145,28 +148,30 @@
   };
 
   # ── Keep Permissions ───────────────────────────────────────────────
-  system.activationScripts.hermes-acl = {
-    text = ''
-      HERMES_HOME="/var/lib/hermes/.hermes"
-      SETFACL="${pkgs.acl}/bin/setfacl"
-      FIND="${pkgs.findutils}/bin/find"
+  systemd.services.hermes-acl = {
+    description = "Re-apply hermes group ACLs on /var/lib/hermes/.hermes";
+    wantedBy = [ "multi-user.target" ];
+    before = [ "hermes-agent.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = pkgs.writeShellScript "hermes-acl" ''
+        HERMES_HOME="/var/lib/hermes/.hermes"
+        SETFACL="${pkgs.acl}/bin/setfacl"
+        FIND="${pkgs.findutils}/bin/find"
 
-      if [ -d "$HERMES_HOME" ]; then
-        # Grant hermes group read/write access to existing state.
-        # X preserves executable permissions and enables directory traversal.
-        "$SETFACL" -R -m g:hermes:rwX,m:rwX "$HERMES_HOME"
+        if [ -d "$HERMES_HOME" ]; then
+          # Grant hermes group read/write access to existing state.
+          # X preserves executable permissions and enables directory traversal.
+          "$SETFACL" -R -m g:hermes:rwX,m:rwX "$HERMES_HOME"
 
-        # Set default ACLs on every existing directory so newly
-        # created files and directories inherit group write access.
-        "$FIND" "$HERMES_HOME" -type d -exec \
-          "$SETFACL" -m d:g:hermes:rwX,d:m:rwX {} +
-      fi
-    '';
-
-    deps = [
-      "users"
-      "groups"
-    ];
+          # Set default ACLs on every existing directory so newly
+          # created files and directories inherit group write access.
+          "$FIND" "$HERMES_HOME" -type d -exec \
+            "$SETFACL" -m d:g:hermes:rwX,d:m:rwX {} +
+        fi
+      '';
+    };
   };
 
   # ── hermes serve (dashboard/desktop backend) ─────────────────────────────
