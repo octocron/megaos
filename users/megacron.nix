@@ -19,6 +19,7 @@
         extraGroups = [
           "audio"
           "docker"
+          "hermes"
           "libvirtd"
           "networkmanager"
           "qemu-libvirtd"
