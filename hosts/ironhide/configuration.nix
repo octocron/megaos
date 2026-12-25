@@ -27,6 +27,7 @@
     ../../apps/satisfactory.nix
     ../../apps/satisfactory-plus.nix
     ../../apps/sops.nix
+    ../../apps/strata.nix
     ../../containers/byparr.nix
     ../../containers/metube.nix
     ../../containers/podman.nix
