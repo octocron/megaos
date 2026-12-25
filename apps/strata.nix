@@ -13,14 +13,17 @@ let
 in
 {
   systemd.services = {
-    # ── One-shot install: only runs while `strata` is missing ──
     strata-install = {
       description = "Install Strata Terminal for ${username}";
+      path = [
+        pkgs.curl
+        pkgs.wget
+      ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        ConditionPathExists = "!${strataBin}"; # skip once installed
+        ConditionPathExists = "!${strataBin}";
         User = username;
         Environment = [ "HOME=${home}" ];
         ExecStart = "${pkgs.bash}/bin/bash ${strataInstallSh}";
@@ -28,9 +31,12 @@ in
       };
     };
 
-    # ── Server: qwen3.8-125b-q4, 11.5GB VRAM / 52GB RAM presets ──
     strata = {
       description = "Strata LLM inference server (qwen3.8-125b-q4)";
+      path = [
+        pkgs.curl
+        pkgs.wget
+      ];
       wants = [ "strata-install.service" ];
       after = [ "strata-install.service" ];
       wantedBy = [ "multi-user.target" ];
@@ -40,7 +46,7 @@ in
         ExecStart = "${strataBin} launch --model qwen3.8-125b-q4 --vram 16 --ram 80 --yes --no-tui";
         Restart = "always";
         RestartSec = 5;
-        TimeoutStartSec = 0; # first run downloads the ~70GB model — don't kill it
+        TimeoutStartSec = 0;
       };
     };
   };
