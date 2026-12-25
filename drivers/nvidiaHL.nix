@@ -18,10 +18,7 @@ in
       open = false;
       nvidiaSettings = true;
       modesetting.enable = true;
-      powerManagement = {
-        enable = true;
-        finegrained = true; # For 5000+ series
-      };
+      powerManagement.enable = true;
       package = config.boot.kernelPackages.nvidiaPackages.stable; # INFO: [ latest || stable]
     };
   };
