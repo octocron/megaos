@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   username,
   ...
@@ -15,17 +16,7 @@ in
   systemd.services = {
     strata-install = {
       description = "Install Strata Terminal for ${username}";
-      path = with pkgs; [
-        curl
-        wget
-        gnutar
-        gzip
-        xz
-        coreutils
-        gnused
-        gnugrep
-        findutils
-      ];
+      path = [ config.system.path ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         Type = "oneshot";
@@ -40,10 +31,7 @@ in
 
     strata = {
       description = "Strata LLM inference server (qwen3.8-125b-q4)";
-      path = [
-        pkgs.curl
-        pkgs.wget
-      ];
+      path = [ config.system.path ];
       wants = [ "strata-install.service" ];
       after = [ "strata-install.service" ];
       wantedBy = [ "multi-user.target" ];
