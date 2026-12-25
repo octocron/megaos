@@ -8,7 +8,7 @@ let
   strataBin = "${home}/.local/bin/strata";
   strataInstallSh = pkgs.fetchurl {
     url = "https://github.com/Niko1221/Strata/releases/download/v0.2.44/install.sh";
-    hash = "sha256-78dcd25f3263436f9af8b0cd19734859097610f586d0557b7b489f56e74a61dc";
+    hash = "sha256-eNzSXzJjQ2+a+LDNGXNIWQl2EPWG0FV7e0ifVudKYdw=";
   };
 in
 {
