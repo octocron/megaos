@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   username,
   ...
@@ -25,23 +24,23 @@ in
         User = username;
         Environment = [ "HOME=${home}" ];
         ExecStart = "${pkgs.bash}/bin/bash ${strataInstallSh}";
-        TimeoutStartSec = 900; # downloads the private Python runtime
+        TimeoutStartSec = 900;
       };
     };
 
-    # ── Server: runs `strata launch` in foreground, restarts on boot/crash ──
+    # ── Server: qwen3.8-125b-q4, 11.5GB VRAM / 52GB RAM presets ──
     strata = {
-      description = "Strata LLM inference server";
+      description = "Strata LLM inference server (qwen3.8-125b-q4)";
       wants = [ "strata-install.service" ];
       after = [ "strata-install.service" ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         User = username;
         Environment = [ "HOME=${home}" ];
-        ExecStart = "${strataBin} launch --family qwen --model q2_0 --context 32k --yes --no-tui";
+        ExecStart = "${strataBin} launch --model qwen3.8-125b-q4 --vram 16 --ram 80 --yes --no-tui";
         Restart = "always";
         RestartSec = 5;
-        TimeoutStartSec = 600; # first run downloads engine + model
+        TimeoutStartSec = 0; # first run downloads the ~70GB model — don't kill it
       };
     };
   };
