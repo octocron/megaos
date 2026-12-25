@@ -13,6 +13,7 @@ let
   };
 in
 {
+  programs.nix-ld.enable = true;
   systemd.services = {
     strata-install = {
       description = "Install Strata Terminal for ${username}";
