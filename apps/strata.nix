@@ -14,6 +14,7 @@ let
 in
 {
   programs.nix-ld.enable = true;
+
   systemd.services = {
     strata-install = {
       description = "Install Strata Terminal for ${username}";
@@ -31,7 +32,7 @@ in
     };
 
     strata = {
-      description = "Strata LLM inference server (qwen3.8-125b-q4)";
+      description = "Strata LLM inference server (iq3_xxs)";
       path = [ config.system.path ];
       wants = [ "strata-install.service" ];
       after = [ "strata-install.service" ];
@@ -39,7 +40,7 @@ in
       serviceConfig = {
         User = username;
         Environment = [ "HOME=${home}" ];
-        ExecStart = "${strataBin} launch --model qwen3.8-125b-q4 --vram 16 --ram 80 --yes --no-tui";
+        ExecStart = "${strataBin} launch --model iq3_xxs --context 64k --no-tui --yes";
         Restart = "always";
         RestartSec = 5;
         TimeoutStartSec = 0;
