@@ -15,9 +15,16 @@ in
   systemd.services = {
     strata-install = {
       description = "Install Strata Terminal for ${username}";
-      path = [
-        pkgs.curl
-        pkgs.wget
+      path = with pkgs; [
+        curl
+        wget
+        gnutar
+        gzip
+        xz
+        coreutils
+        gnused
+        gnugrep
+        findutils
       ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
