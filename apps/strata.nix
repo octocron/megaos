@@ -39,7 +39,10 @@ in
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         User = username;
-        Environment = [ "HOME=${home}" ];
+        Environment = [
+          "HOME=${home}"
+          "LD_LIBRARY_PATH=/run/opengl-driver/lib"
+        ];
         ExecStart = "${strataBin} launch --model iq3_xxs --context 64k --no-tui --yes";
         Restart = "always";
         RestartSec = 5;
