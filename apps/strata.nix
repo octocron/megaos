@@ -38,6 +38,8 @@ in
       after = [ "strata-install.service" ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
         User = username;
         Environment = [
           "HOME=${home}"
