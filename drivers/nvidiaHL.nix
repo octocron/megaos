@@ -13,6 +13,7 @@ in
     enable = mkEnableOption "Enable Nvidia Drivers";
   };
   config = mkIf cfg.enable {
+    services.xserver.videoDrivers = [ "nvidia" ];
     hardware.nvidia = {
       open = false;
       nvidiaSettings = true;

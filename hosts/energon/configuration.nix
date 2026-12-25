@@ -105,6 +105,8 @@
       powerOnBoot = true;
     };
 
+    enableRedistributableFirmware = true;
+
     # NOTE: used to opengl
     graphics = {
       enable = true;
@@ -117,13 +119,14 @@
       users = [ "${username}" ];
     };
 
-    enableRedistributableFirmware = true;
-
     sane = {
       enable = true;
       extraBackends = [ pkgs.sane-airscan ];
       disabledDefaultBackends = [ "escl" ];
     };
+
+    # INFO: ydotool, clickers etc
+    uinput.enable = true;
   };
 
   #-----------------------PROGRAMS-----------------------#
@@ -168,9 +171,8 @@
 
     xfconf.enable = true;
 
-    zsh = {
-      enable = true;
-    };
+    ydotool.enable = true;
+    zsh.enable = true;
   };
 
   #-----------------------SERVICES-----------------------#

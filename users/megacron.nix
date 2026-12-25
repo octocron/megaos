@@ -26,6 +26,7 @@
           "scanner"
           "video"
           "wheel"
+          "ydotool"
         ];
         hashedPasswordFile = config.sops.secrets.passwordHash.path;
         openssh.authorizedKeys.keys = [
