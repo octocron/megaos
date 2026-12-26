@@ -12,7 +12,6 @@
       mullvad-vpn
       nodejs
       obs-studio
-      plexamp
       prismlauncher
       signal-desktop
       spotify

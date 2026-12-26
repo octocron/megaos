@@ -46,29 +46,12 @@
 
     overlays = [
       (final: prev: {
-        # gearlever: fix makeCWrapper argument splitting + gapps expansion
-        # gearlever = prev.gearlever.overrideAttrs (old: {
-        #   makeWrapperArgs = [
-        #     "--prefix"
-        #     "PATH"
-        #     ":"
-        #     (prev.lib.makeBinPath [
-        #       prev.file
-        #       prev.p7zip
-        #       prev.which
-        #       prev.appimage-run
-        #       prev.desktop-file-utils
-        #       prev.gtk4
-        #       prev.binutils
-        #       prev.libnotify
-        #       prev.dwarfs
-        #       prev.squashfsTools
-        #     ])
-        #   ];
-        #   preFixup = (old.preFixup or "") + ''
-        #     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-        #   '';
-        # });
+        # qtbase 6.12.1 no longer provides QFileInfo transitively — add the include
+        albert = prev.albert.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            sed -i '1i #include <QFileInfo>' src/icon/filetypeicon.cpp
+          '';
+        });
 
         # udiskie: skip flaky keyutils test under Python 3.14
         udiskie = prev.udiskie.overrideAttrs (old: {

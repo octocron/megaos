@@ -39,7 +39,6 @@ in
       (bind "SUPER + SHIFT + K" (exec "uwsm app -- kitty"))
       (bind "SUPER + SHIFT + M" (exec "uwsm app -- mullvad-vpn"))
       (bind "SUPER + SHIFT + N" (exec "swaync-client -rs"))
-      (bind "SUPER + SHIFT + P" (exec "uwsm app -- plexamp"))
       (bind "SUPER + SHIFT + S" (exec "screenshootin"))
       (bind "SUPER + SHIFT + W" (exec "web-search"))
       (bind "SUPER + SHIFT + left" ''hl.dsp.window.move({ direction = "l" })'')
