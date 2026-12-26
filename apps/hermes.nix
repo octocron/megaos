@@ -45,7 +45,7 @@
         provider = "custom";
         base_url = "https://strata.megaport.cc/v1";
         default = "qwen3.8-flash-next-iq3_xxs";
-        api_key = "$${STRATA_API_KEY}";
+        api_key = "\${STRATA_API_KEY}";
       };
 
       fallback_providers = [
@@ -53,11 +53,6 @@
           provider = "openrouter";
           base_url = "https://openrouter.ai/api/v1";
           default = "deepseek/deepseek-v4-flash";
-        }
-        {
-          provider = "custom";
-          model = "qwen3:8b-q4_K_M";
-          base_url = "https://ollama.megaport.cc/v1";
         }
       ];
 
