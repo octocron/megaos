@@ -8,7 +8,7 @@
   #----------------------NixOS-MODULES-----------------#
   imports = [
     ./hardware-configuration.nix
-    ./caddy.nix
+    #./caddy.nix
     ./nebula.nix
     ./nfs.nix
 
