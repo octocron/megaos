@@ -28,6 +28,7 @@ in
         Environment = [ "HOME=${home}" ];
         ExecStart = "${pkgs.bash}/bin/bash ${strataInstallSh}";
         TimeoutStartSec = 900;
+        MemoryHigh = "72G";
       };
     };
 

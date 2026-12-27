@@ -42,6 +42,7 @@
     };
 
     # INFO: sudo zfs create -o recordsize=1M vault/movies
+    kernelParams = [ "zfs.zfs_arc_max=34359738368" ];
     initrd.supportedFilesystems = [ "zfs" ];
     supportedFilesystems = [ "zfs" ];
     zfs = {
