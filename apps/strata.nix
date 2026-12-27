@@ -25,10 +25,17 @@ in
         RemainAfterExit = true;
         ConditionPathExists = "!${strataBin}";
         User = username;
+        Group = "users";
         Environment = [ "HOME=${home}" ];
         ExecStart = "${pkgs.bash}/bin/bash ${strataInstallSh}";
         TimeoutStartSec = 900;
         MemoryHigh = "72G";
+
+        # make a cleanup failure not abort the whole switch
+        SuccessExitStatus = [
+          0
+          1
+        ];
       };
     };
 
