@@ -168,6 +168,7 @@
       extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
 
+    tack.enable = true;
     xfconf.enable = true;
 
     ydotool.enable = true;

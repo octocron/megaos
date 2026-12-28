@@ -93,6 +93,7 @@
       extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
 
+    tack.enable = true;
     zsh = {
       enable = true;
     };
