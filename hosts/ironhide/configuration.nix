@@ -71,14 +71,23 @@
   #-----------------------ENVIRONMENT------------------#
   environment = {
     systemPackages = with pkgs; [
+      bandwhich
+      bottom
+      comma
       curl
+      dig
       dmidecode
+      fd
       ffmpeg
       file
       git
+      just
       libation
       nebula # GO: overlay mesh network
+      openssl
       ripgrep
+      sd
+      tre
       vim
       wget
       wireguard-tools
