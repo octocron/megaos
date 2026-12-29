@@ -54,6 +54,7 @@ in
         service display-name="Gooberville" unit="satisfactory.service"
         service display-name="Gooberplus" unit="satisfactory-plus.service"
         service display-name="SSH" unit="sshd.service"
+        service display-name="Strata" unit="strata.service"
       }
       docker title="Podman Services" socket="unix:///run/podman/podman.sock" {
         container display-name="MeTube" docker-name="/metube"
