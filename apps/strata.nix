@@ -53,7 +53,7 @@ in
           "HOME=${home}"
           "LD_LIBRARY_PATH=/run/opengl-driver/lib"
         ];
-        ExecStart = "${strataBin} launch --model iq3_xxs --context 64k --access lan --no-tui --yes";
+        ExecStart = "${strataBin} launch --model iq3_xxs --context 64k --access lan --no-tui --yes --data-dir /vault/strata";
         TimeoutStartSec = 0;
       };
     };
