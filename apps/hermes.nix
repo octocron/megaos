@@ -187,4 +187,17 @@
       RestartSec = 10;
     };
   };
+
+  # ── Security tuning ─────────────────────────────────────────────────
+  security.sudo.extraRules = [
+    {
+      users = username;
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/podman";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 }
