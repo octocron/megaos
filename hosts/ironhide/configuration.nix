@@ -83,6 +83,7 @@
       git
       just
       libation
+      libopus # Discord Voice Chat
       nebula # GO: overlay mesh network
       openssl
       ripgrep

@@ -22,10 +22,12 @@
     };
   };
 
-  #networking.firewall.interfaces."nebula.megaport".allowedTCPPorts = [ 11434 ];
   virtualisation.docker.enable = false;
   services.hermes-agent = {
     enable = true;
+    user = "hermes";
+    group = "hermes";
+    createUser = true;
 
     # ── Container options ──────────────────────────────────────────────
     container = {
@@ -36,6 +38,7 @@
       extraVolumes = [
         "/home/${username}/projects/hermes:/projects:rw"
         "/var/lib/hermes/.hermes:/hermes-home:rw"
+        "/run/podman/podman.sock:/run/podman/podman.sock"
       ];
     };
 
@@ -56,6 +59,8 @@
         }
       ];
 
+      dashboard.sessions = "legacy";
+      web.search_backend = "searxng";
       toolsets = [ "all" ];
       max_turns = 100;
       terminal = {
@@ -87,6 +92,9 @@
         thread_require_mention = false; # require @mention in threads too
         auto_thread = true; # Auto-create threads on @mention
         reactions = true; # Add emoji reactions during processing
+        voice_channel_inactivity_timeout_seconds = 0; # 0 stays until /voice leave
+        voice_playback_timeout_seconds = 120;
+
         # INFO: Channel IDs that do not require @mention
         free_response_channels = [
           "1547794898311319673" # maya
@@ -100,12 +108,39 @@
           "166244573083860992" # general
         ];
       };
+
+      stt = {
+        enabled = true;
+        provider = "openai";
+        language = "en";
+        openai = {
+          model = "base.en";
+          base_url = "https://voxtype.megaport.cc/v1";
+          api_key = "local";
+        };
+      };
+
+      tts = {
+        provider = "openai";
+        openai = {
+          model = "kokoro";
+          voice = "af_aoede";
+          base_url = "https://tts.megaport.cc/v1";
+          api_key = "local";
+        };
+      };
     };
 
     # ── Chat (discord/telegram) ───────────────────────────────────────
     extraDependencyGroups = [
       "messaging"
     ];
+
+    # ── Environment ───────────────────────────────────────────────────
+    environment = {
+      DISCORD_OPUS_LIBRARY = "${pkgs.libopus}/lib/libopus.so";
+      SEARXNG_URL = "https://searxng.megaport.cc";
+    };
 
     # ── Secrets ────────────────────────────────────────────────────────
     environmentFiles = [
@@ -119,7 +154,6 @@
     # NOTE: For Context
     documents = {
       "AGENTS.md" = ./documents/AGENTS.md;
-      "USER.md" = ./documents/USER.md;
     };
 
     # NOTE: Needed at runtime
@@ -129,14 +163,14 @@
 
     # ── MCP Servers ────────────────────────────────────────────────────
     mcpServers = {
-      # docker = {
-      #   command = "uvx";
-      #   args = [
-      #     "-y"
-      #     "mcp-server-docker"
-      #   ];
-      #   nix.env.DOCKER_HOST = "/run/podman/podman.sock";
-      # };
+      docker = {
+        command = "uvx";
+        args = [
+          "-y"
+          "mcp-server-docker"
+        ];
+        env.DOCKER_HOST = "unix:///run/podman/podman.sock";
+      };
 
       filesystem = {
         command = "npx";
@@ -155,14 +189,25 @@
         ];
         env.GITHUB_PERSONAL_ACCESS_TOKEN = "\${GITHUB_TOKEN}";
       };
-      #   gitlab = {
-      #     command = "npx";
-      #     args = [
-      #       "-y"
-      #       "@modelcontextprotocol/server-gitlab"
-      #     ];
-      #     env.GITLAB_PERSONAL_ACCESS_TOKEN = "\${GITLAB_TOKEN}";
-      #   };
+
+      # NOTE: run once: podman exec -it hermes-agent hermes mcp add gitlab --url https://gitlab.com/api/v4/mcp --auth oauth
+      gitlab = {
+        url = "https://gitlab.com/api/v4/mcp";
+        auth = "oauth";
+      };
+
+      "time-timezone" = {
+        command = "uvx";
+        args = [
+          "mcp-server-time"
+          "--local-timezone=America/New_York"
+        ];
+      };
+
+      wikipedia = {
+        command = "uvx";
+        args = [ "wikipedia-mcp" ];
+      };
     };
 
     # ── Service tuning ─────────────────────────────────────────────────
@@ -170,34 +215,6 @@
     extraArgs = [ "--verbose" ];
     restart = "always";
     restartSec = 5;
-  };
-
-  # ── Keep Permissions ───────────────────────────────────────────────
-  # TODO: replace with tmpFiles.rules folder perms && setup a hermes user instead
-  systemd.services.hermes-acl = {
-    description = "Re-apply hermes group ACLs on /var/lib/hermes/.hermes";
-    wantedBy = [ "multi-user.target" ];
-    before = [ "hermes-agent.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = pkgs.writeShellScript "hermes-acl" ''
-        HERMES_HOME="/var/lib/hermes/.hermes"
-        SETFACL="${pkgs.acl}/bin/setfacl"
-        FIND="${pkgs.findutils}/bin/find"
-
-        if [ -d "$HERMES_HOME" ]; then
-          # Grant hermes group read/write access to existing state.
-          # X preserves executable permissions and enables directory traversal.
-          "$SETFACL" -R -m g:hermes:rwX,m:rwX "$HERMES_HOME"
-
-          # Set default ACLs on every existing directory so newly
-          # created files and directories inherit group write access.
-          "$FIND" "$HERMES_HOME" -type d -exec \
-            "$SETFACL" -m d:g:hermes:rwX,d:m:rwX {} +
-        fi
-      '';
-    };
   };
 
   # ── hermes serve (dashboard/desktop backend) ─────────────────────────────
@@ -216,7 +233,7 @@
   # ── Security tuning ─────────────────────────────────────────────────
   security.sudo.extraRules = [
     {
-      users = username;
+      users = [ username ];
       commands = [
         {
           command = "/run/current-system/sw/bin/podman";
