@@ -29,12 +29,22 @@
     group = "hermes";
     createUser = true;
 
+    # ── Packages ───────────────────────────────────────────────────────
+    extraPackages = with pkgs; [
+      libopus
+      ffmpeg
+      binutils
+    ];
+
     # ── Container options ──────────────────────────────────────────────
     container = {
       enable = true;
       image = "ubuntu:26.04";
       backend = "podman";
       hostUsers = [ "${username}" ];
+      extraOptions = [
+        "--env=LD_LIBRARY_PATH=${pkgs.libopus}/lib"
+      ];
       extraVolumes = [
         "/home/${username}/projects/hermes:/projects:rw"
         "/var/lib/hermes/.hermes:/hermes-home:rw"
@@ -138,7 +148,6 @@
 
     # ── Environment ───────────────────────────────────────────────────
     environment = {
-      DISCORD_OPUS_LIBRARY = "${pkgs.libopus}/lib/libopus.so";
       SEARXNG_URL = "https://searxng.megaport.cc";
     };
 
