@@ -87,15 +87,18 @@
         thread_require_mention = false; # require @mention in threads too
         auto_thread = true; # Auto-create threads on @mention
         reactions = true; # Add emoji reactions during processing
+        # INFO: Channel IDs that do not require @mention
         free_response_channels = [
-          "1547794898311319673"
-        ]; # Channel IDs that do not require @mention
+          "1547794898311319673" # maya
+        ];
+        # INFO: Channel IDs where bot never responds
         ignored_channels = [
-          "919798584956842084"
-        ]; # Channel IDs where bot never responds
+          "919798584956842084" # gitlab
+        ];
+        # INFO: Channel IDs where bot responds without threading
         no_thread_channels = [
-          "166244573083860992"
-        ]; # Channel IDs where bot responds without threading
+          "166244573083860992" # general
+        ];
       };
     };
 
@@ -113,16 +116,28 @@
     # ── Documents ──────────────────────────────────────────────────────
     workingDirectory = "/var/lib/hermes/workspace";
 
+    # NOTE: For Context
     documents = {
       "AGENTS.md" = ./documents/AGENTS.md;
+      "USER.md" = ./documents/USER.md;
     };
 
+    # NOTE: Needed at runtime
     hermesHomeFiles = {
       "SOUL.md" = ./documents/SOUL.md;
     };
 
     # ── MCP Servers ────────────────────────────────────────────────────
     mcpServers = {
+      # docker = {
+      #   command = "uvx";
+      #   args = [
+      #     "-y"
+      #     "mcp-server-docker"
+      #   ];
+      #   nix.env.DOCKER_HOST = "/run/podman/podman.sock";
+      # };
+
       filesystem = {
         command = "npx";
         args = [
@@ -131,6 +146,7 @@
           "/data/workspace"
         ];
       };
+
       github = {
         command = "npx";
         args = [
@@ -139,6 +155,14 @@
         ];
         env.GITHUB_PERSONAL_ACCESS_TOKEN = "\${GITHUB_TOKEN}";
       };
+      #   gitlab = {
+      #     command = "npx";
+      #     args = [
+      #       "-y"
+      #       "@modelcontextprotocol/server-gitlab"
+      #     ];
+      #     env.GITLAB_PERSONAL_ACCESS_TOKEN = "\${GITLAB_TOKEN}";
+      #   };
     };
 
     # ── Service tuning ─────────────────────────────────────────────────
@@ -149,6 +173,7 @@
   };
 
   # ── Keep Permissions ───────────────────────────────────────────────
+  # TODO: replace with tmpFiles.rules folder perms && setup a hermes user instead
   systemd.services.hermes-acl = {
     description = "Re-apply hermes group ACLs on /var/lib/hermes/.hermes";
     wantedBy = [ "multi-user.target" ];
