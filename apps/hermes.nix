@@ -69,6 +69,7 @@
         }
       ];
 
+      memory.provider = "mnemosyne";
       dashboard.sessions = "legacy";
       web.search_backend = "searxng";
       toolsets = [ "all" ];
@@ -125,7 +126,7 @@
         language = "en";
         openai = {
           model = "base.en";
-          base_url = "https://voxtype.megaport.cc/v1";
+          base_url = "https://stt.megaport.cc/v1";
           api_key = "local";
         };
       };
