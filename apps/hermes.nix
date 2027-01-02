@@ -206,6 +206,14 @@
         auth = "oauth";
       };
 
+      mnemosyne = {
+        command = "uvx";
+        args = [
+          "mnemosyne"
+          "mcp"
+        ];
+      };
+
       "time-timezone" = {
         command = "uvx";
         args = [
